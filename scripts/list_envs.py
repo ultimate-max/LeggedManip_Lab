@@ -61,7 +61,10 @@ def main():
     index = 0
     # acquire all Isaac environments names
     for task_spec in gym.registry.values():
-        if "LeggedManip" not in task_spec.entry_point:
+        env_cfg_entry_point = ""
+        if isinstance(task_spec.kwargs, dict):
+            env_cfg_entry_point = str(task_spec.kwargs.get("env_cfg_entry_point", ""))
+        if "LeggedManip" not in env_cfg_entry_point:
             continue
         if args_cli.keyword is None or args_cli.keyword.lower() in task_spec.id.lower():
             # add details to table

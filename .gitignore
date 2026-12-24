@@ -62,6 +62,10 @@ _build
 
 # Tests
 tests/
+!/tests/
+/tests/*
+!/tests/test_*.py
+!/tests/_load_pinn.py
 
 # Docker history
 .isaac-lab-docker-history

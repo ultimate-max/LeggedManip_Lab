@@ -43,3 +43,44 @@ gym.register(
     },
 )
 
+# PINN joint-training tasks. Original Flat / WBC entries stay unchanged.
+gym.register(
+    id="B2-Z1-Flat-PINN",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.pinn_env_cfg:B2Z1FlatPinnEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.pinn_ppo_cfg:B2Z1FlatPinnPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="B2-Z1-Flat-PINN-Play",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.pinn_env_cfg:B2Z1FlatPinnEnvCfg_PLAY",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.pinn_ppo_cfg:B2Z1FlatPinnPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="B2-Z1-WBC-PINN",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.pinn_env_cfg:B2Z1WBCPinnEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.pinn_ppo_cfg:B2Z1WBCPinnPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="B2-Z1-WBC-PINN-Play",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.pinn_env_cfg:B2Z1WBCPinnEnvCfg_PLAY",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.pinn_ppo_cfg:B2Z1WBCPinnPPORunnerCfg",
+    },
+)
+
